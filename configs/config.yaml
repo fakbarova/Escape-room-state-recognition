@@ -1,0 +1,29 @@
+# Central configuration. Edit room names to match what the Unity capture script wrote.
+data_dir: data
+annotations: data/annotations.jsonl
+output_dir: outputs
+
+classes: [door, container, coffin_lid, flashlight]
+
+# Crop margin around the ground-truth box (fraction of box size).
+crop_margin: 0.15
+image_size: 224
+
+# Held-out protocol: the test rooms are NEVER used for training or model selection.
+# Training uses only the lighting conditions listed in train_lightings, so
+# "dark" frames in the test rooms measure a double shift (new room + new lighting).
+splits:
+  train_rooms: [Room_1_Start, Room_2_Kitchen, Room_3_Storage, Room_4_Bedroom]
+  val_rooms: [Room_5_Basement]
+  test_rooms: [Room_6_Library, Room_7_LivingRoom, Room_8_Abondened, Room_9_Junction]
+  train_lightings: [normal]
+
+train:
+  epochs: 10
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+  seed: 0
+  num_workers: 2
+
+clip_model: openai/clip-vit-base-patch32
