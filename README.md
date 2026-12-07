@@ -53,6 +53,12 @@ python -m src.summarize                                                # markdow
 ```
 Repeat training with `--seed 1`, `--seed 2` and report mean and spread.
 
+## 3. Demo
+```bash
+python -m demo.app --ckpt outputs/resnet18_none_seed0.pt
+```
+Opens a local web page: upload a door/container/coffin/flashlight image, see both models' predictions and the agent's action.
+
 ## Repository layout
 ```
 configs/config.yaml        splits, classes, hyper-parameters
@@ -63,6 +69,7 @@ src/evaluate.py            metrics, breakdowns, failure list, agent proxy
 src/agent.py               decision rules + route simulation
 src/summarize.py           results table
 tools/make_dummy_data.py   synthetic smoke-test data
+demo/app.py                Gradio demo
 unity/                     data-capture scripts for the Unity Editor
 ```
 
